@@ -15,10 +15,19 @@ Get the latest build from the [Releases](../../releases) page:
 |---|---|---|
 | Linux, 64 bit | `wobblestead-<version>-linux-x86_64.tar.gz` | Extract, then `chmod +x wobblestead.x86_64` and `./wobblestead.x86_64` |
 | Windows, 64 bit | `wobblestead-<version>-windows-x64.zip` | Extract, then double-click `wobblestead.exe` |
+| macOS, Apple silicon and Intel | `wobblestead-<version>-macos-universal.dmg` | Open it, drag Wobblestead to Applications, then control-click it and choose Open |
 
 There is nothing to install. The Windows build is not signed, so Windows may show "Windows protected your
 PC": click **More info**, then **Run anyway**. Each release also lists checksums (`SHA256SUMS-<version>.txt`)
 so you can check your download.
+
+**On a Mac**
+1. Open the `.dmg` and drag **Wobblestead** into the **Applications** folder.
+2. Open it from Applications by **control-clicking** (or right-clicking) it and choosing **Open**, then **Open** again. You only do this the first time: the game is not signed or notarized by Apple, so macOS asks before running it.
+3. If there is no Open button, open **System Settings, Privacy & Security**, scroll down and choose **Open Anyway** next to Wobblestead.
+4. If macOS says the app is "damaged", open **Terminal**, run `xattr -dr com.apple.quarantine /Applications/Wobblestead.app`, and open it again.
+
+Works on Apple silicon (macOS 11 or later) and Intel (10.13 or later). Your saves are in `~/Library/Application Support/Godot/app_userdata/Wobblestead/`.
 
 ## System requirements
 
@@ -27,7 +36,7 @@ and an estimate for the minimum, not a promise.
 
 | | Measured (AMD Ryzen 7 5800H, integrated Radeon graphics, 1920x1080, Linux) | Suggested minimum (estimate, not tested) |
 |---|---|---|
-| Operating system | Linux | 64 bit Linux or Windows 10 or later |
+| Operating system | Linux | 64 bit Linux, Windows 10 or later, or macOS 11 or later (10.13 on Intel) |
 | Graphics | OpenGL 4.6, integrated | Any graphics that supports OpenGL 3.3, integrated is fine |
 | Processor | 8.3 ms a frame, at the 120 fps limit of the display | Any 64 bit dual core from the last ten years |
 | Memory | The game itself used about 100 MB, 116 MB at most, and 39 MB of video memory, after 90 minutes of play with a settlement of 6 settlers | 4 GB for the computer |
@@ -54,6 +63,7 @@ Saves and settings are kept for your user, not in the game folder:
 
 - Linux: `~/.local/share/godot/app_userdata/Wobblestead/`
 - Windows: `%APPDATA%\Godot\app_userdata\Wobblestead\`
+- macOS: `~/Library/Application Support/Godot/app_userdata/Wobblestead/`
 
 While the game is in alpha, a save from an older version is converted when that is possible, and the game
 tells you when it is not. **Saves from 0.1.0 cannot be loaded in 0.2.0**: the biomes are smaller, so start a new
