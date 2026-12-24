@@ -4,7 +4,7 @@ A 2D block-building game about settlement and survival. You wake in a forgotten 
 have destroyed each other and most of the world, dig into the ground, build rooms, call settlers with a radio
 beacon, and make a settlement that looks after itself.
 
-> **Early alpha.** It is playable from the first minutes to a self-sufficient settlement, but it is rough,
+> **Early alpha (0.2.0 release candidate).** It is playable from the first minutes to a self-sufficient settlement, but it is rough,
 > unbalanced and unfinished. Expect bugs, and expect things to change between versions.
 
 ## Download
@@ -20,15 +20,30 @@ There is nothing to install. The Windows build is not signed, so Windows may sho
 PC": click **More info**, then **Run anyway**. Each release also lists checksums (`SHA256SUMS-<version>.txt`)
 so you can check your download.
 
-You need a 64 bit computer with OpenGL 3.3 graphics, which any recent desktop has. No minimum specification
-has been worked out yet; on the machine it is developed on it runs at 120 frames a second.
+## System requirements
+
+Wobblestead is light. It has only been tested on one computer so far, so these are what that computer showed
+and an estimate for the minimum, not a promise.
+
+| | Measured (AMD Ryzen 7 5800H, integrated Radeon graphics, 1920x1080, Linux) | Suggested minimum (estimate, not tested) |
+|---|---|---|
+| Operating system | Linux | 64 bit Linux or Windows 10 or later |
+| Graphics | OpenGL 4.6, integrated | Any graphics that supports OpenGL 3.3, integrated is fine |
+| Processor | 8.3 ms a frame, at the 120 fps limit of the display | Any 64 bit dual core from the last ten years |
+| Memory | The game itself used about 100 MB, 116 MB at most, and 39 MB of video memory, after 90 minutes of play with a settlement of 6 settlers | 4 GB for the computer |
+| Disk | A few tens of MB, plus your saves | 200 MB free |
+
+A bigger settlement and more settlers will cost more than the settlement we measured, and we have not yet
+tried one. If the game runs badly for you, please say what computer you have in an [Issue](../../issues).
 
 ## Playing
 
 - **F2** shows all the controls, **Esc** opens the menu.
-- **Q** is the build menu, **E** marks things for settlers to dig or carry, **G** is Management (your settlers,
+- **Q** is the build menu, **E** marks things for settlers to dig or carry, **G** is Management (you, your settlers,
   the settlement and the research tree), **F** talks to settlers and opens buildings, **Tab** picks between
-  things under the pointer.
+  things under the pointer (and, taking a wall down, the door alone).
+- **Shift** (a tap) draws your sword. Beyond the valley there are hostile biomes. **I** is the inventory: right click
+  or press **F** over food to eat it.
 - The tutorial starts with a new game. You can skip it from the first message.
 - Settlers eat, drink, sleep and need company. Give them a way to do all four and they will keep the place
   running while you explore.
@@ -41,7 +56,8 @@ Saves and settings are kept for your user, not in the game folder:
 - Windows: `%APPDATA%\Godot\app_userdata\Wobblestead\`
 
 While the game is in alpha, a save from an older version is converted when that is possible, and the game
-tells you when it is not. Your original save is never changed.
+tells you when it is not. **Saves from 0.1.0 cannot be loaded in 0.2.0**: the biomes are smaller, so start a new
+game. Your original save is never changed.
 
 ## Feedback
 
