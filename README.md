@@ -4,8 +4,12 @@ A 2D block-building game about settlement and survival. You wake in a forgotten 
 have destroyed each other and most of the world, dig into the ground, build rooms, call settlers with a radio
 beacon, and make a settlement that looks after itself.
 
-> **Early alpha (0.2.0 release candidate).** It is playable from the first minutes to a self-sufficient settlement, but it is rough,
+> **Early alpha (0.4.0 release candidate).** It is playable from the first minutes to a self-sufficient settlement, but it is rough,
 > unbalanced and unfinished. Expect bugs, and expect things to change between versions.
+
+## Play in the browser
+
+**https://potocnik.github.io/wobblestead/** runs the latest release in a web page, nothing to install. Use a recent Chrome, Edge or Firefox with a keyboard and mouse; it is a little slower than the downloaded game. Save game downloads a `.wobblesave` file and Load game asks for one.
 
 ## Download
 
@@ -27,7 +31,7 @@ so you can check your download.
 3. If there is no Open button, open **System Settings, Privacy & Security**, scroll down and choose **Open Anyway** next to Wobblestead.
 4. If macOS says the app is "damaged", open **Terminal**, run `xattr -dr com.apple.quarantine /Applications/Wobblestead.app`, and open it again.
 
-Works on Apple silicon (macOS 11 or later) and Intel (10.13 or later). Your saves are in `~/Library/Application Support/Godot/app_userdata/Wobblestead/`.
+Works on Apple silicon (macOS 11 or later) and Intel (10.13 or later). Your settings are in `~/Library/Application Support/Godot/app_userdata/Wobblestead/`.
 
 ## System requirements
 
@@ -59,15 +63,20 @@ tried one. If the game runs badly for you, please say what computer you have in 
 
 ## Saves
 
-Saves and settings are kept for your user, not in the game folder:
+**Save game** asks where to put a file, and **Load game** asks for one: a game is a single `.wobblesave` file that you
+keep wherever you like, copy to another computer, or load in the browser version. A `.wobblesave` file is signed, so one
+that has been edited by hand does not load. The browser version downloads the file when you save and asks for it
+when you load; nothing is uploaded and nothing is kept in the browser.
+
+Settings and the key mapping are kept for your user, not in the game folder:
 
 - Linux: `~/.local/share/godot/app_userdata/Wobblestead/`
 - Windows: `%APPDATA%\Godot\app_userdata\Wobblestead\`
 - macOS: `~/Library/Application Support/Godot/app_userdata/Wobblestead/`
 
-While the game is in alpha, a save from an older version is converted when that is possible, and the game
-tells you when it is not. **Saves from 0.1.0 cannot be loaded in 0.2.0**: the biomes are smaller, so start a new
-game. Your original save is never changed.
+While the game is in alpha, a `.wobblesave` from an older version is converted when that is possible, and the game
+tells you when it is not. Saves from before the `.wobblesave` files (the folders of 0.3.0 and earlier) are not read by
+the game any more.
 
 ## Feedback
 
